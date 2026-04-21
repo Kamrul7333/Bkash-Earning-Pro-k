@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bkash Earning Pro</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src='//libtl.com/sdk.js' data-zone='10896878' data-sdk='show_10896878'></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #FF69B4; color: #ffffff; overflow-x: hidden; }
+    .dark-bg { background-color: #FF69B4; }
+    .card-bg { background-color: #FF1493; }
+    .text-accent { color: #ffeb3b; }
+    .btn-accent { background-color: #ff8c00; color: #121212; font-weight: bold; }
+    .main-page { display: none; }
+    .main-page.active { display: flex; animation: fadeIn 0.5s ease-in-out; }
+    .sub-page { display: none; }
+    .sub-page.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+
+<body class="max-w-md mx-auto">
+
+  <div id="loader" class="fixed inset-0 dark-bg flex items-center justify-center z-50">
+    <div class="text-center">
+      <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-white mx-auto"></div>
+      <p class="mt-4 font-bold">Verifying Telegram Account...</p>
+    </div>
+  </div>
+
+  <div id="app-container" class="min-h-screen flex-col main-page">
+    <header class="flex items-center justify-between p-4 sticky top-0 bg-opacity-80 backdrop-blur-md z-10 dark-bg">
+      <h1 class="text-xl font-bold">Bkash Earning Pro</h1>
+      <i data-lucide="user" class="w-6 h-6 cursor-pointer" onclick="navigateTo('profile-page')"></i>
+    </header>
+
+    <main class="flex-grow pb-20">
+      <div id="home-page" class="p-4 space-y-6 sub-page active">
+        <div class="card-bg p-5 rounded-2xl flex items-center justify-between border-b-4 border-pink-700 shadow-lg">
+          <div><p class="text-pink-100 text-xs uppercase tracking-wider">Total Balance</p><p class="text-3xl font-black text-white"><span id="coin-balance">0</span> <span class="text-sm">Coins</span></p></div>
+          <button onclick="navigateTo('wallet-page')" class="bg-white text-pink-600 font-bold px-5 py-2 rounded-xl shadow-md">Withdraw</button>
+        </div>
+
+        <section>
+          <h2 class="text-lg font-bold mb-4 flex items-center gap-2"><i data-lucide="zap" class="text-accent"></i> Daily Tasks (15)</h2>
+          <div class="space-y-3" id="task-list">
+            <script>
+              for (let i = 1; i <= 15; i++) {
+                document.write(`
+                  <div class="card-bg p-4 rounded-xl flex items-center justify-between shadow-sm">
+                    <div class="flex items-center space-x-3"><div class="bg-pink-400/30 p-2 rounded-lg">🔗</div><div><h3 class="font-bold text-sm">Task ${i}</h3><p class="text-[10px] text-pink-100">Reward: 50 Coins</p></div></div>
+                    <button class="bg-white/20 hover:bg-white/30 text-white font-bold px-4 py-1.5 rounded-lg text-xs border border-white/20" onclick="visitWebsite('https://omg10.com/4/10897372', 30)">Start</button>
+                  </div>
+                `);
+              }
+            </script>
+          </div>
+        </section>
+      </div>
+
+      <div id="refer-page" class="p-4 space-y-6 sub-page">
+        <h2 class="text-xl font-bold text-center">Referral Program</h2>
+        <div class="card-bg p-6 rounded-2xl text-center border-2 border-dashed border-pink-300">
+            <div class="text-4xl mb-2">🎁</div>
+            <p class="text-sm font-medium">প্রতি রেফারে ৫০ কয়েন বোনাস!</p>
+            <div class="bg-black/20 p-3 rounded-lg flex items-center justify-between my-4">
+              <input type="text" id="referral-link" class="bg-transparent border-none text-white w-full outline-none text-xs" readonly value="Loading...">
+              <button onclick="copyLink()" class="text-accent"><i data-lucide="copy" class="w-4 h-4"></i></button>
+            </div>
+            <button onclick="shareTG()" class="w-full p-3 rounded-xl bg-white text-pink-600 font-bold">Invite Friends</button>
+        </div>
+      </div>
+
+      <div id="profile-page" class="p-4 space-y-6 sub-page text-center">
+        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2"><i data-lucide="user" class="w-10 h-10"></i></div>
+        <h2 id="user-name" class="text-xl font-bold">Telegram User</h2>
+        <p id="user-id" class="text-pink-100 text-sm">ID: 000000</p>
+        <div class="mt-8 p-4 bg-black/10 rounded-xl text-left">
+            <p class="text-xs text-pink-200">Account Type: Telegram Verified</p>
+            <p class="text-xs text-pink-200 mt-1">Status: Active</p>
+        </div>
+      </div>
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 grid grid-cols-3 items-center text-center py-3 card-bg border-t border-pink-400 z-50">
+      <a href="#" class="nav-link active" data-page="home-page"><i data-lucide="home" class="mx-auto w-5 h-5"></i><span class="text-[10px]">Home</span></a>
+      <a href="#" class="nav-link" data-page="refer-page"><i data-lucide="gift" class="mx-auto w-5 h-5"></i><span class="text-[10px]">Refer</span></a>
+      <a href="#" class="nav-link" data-page="profile-page"><i data-lucide="user" class="mx-auto w-5 h-5"></i><span class="text-[10px]">Profile</span></a>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDsEwkRTDdBtPSboIZ69UQiCvCxhXXQyzQ",
+      authDomain: "bkash-earning-pro.firebaseapp.com",
+      projectId: "bkash-earning-pro",
+      storageBucket: "bkash-earning-pro.firebasestorage.app",
+      messagingSenderId: "48884501672",
+      appId: "1:48884501672:web:3d6939516c436d9f97069d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const tg = window.Telegram.WebApp;
+
+    let userData = null;
+
+    window.onload = async () => {
+      lucide.createIcons();
+      tg.expand(); // টেলিগ্রাম অ্যাপ পুরো স্ক্রিন করবে
+      
+      // টেলিগ্রাম ইউজার ডাটা নেওয়া
+      const user = tg.initDataUnsafe?.user;
+
+      if (user) {
+        const userId = user.id.toString();
+        const userName = user.first_name + (user.last_name ? " " + user.last_name : "");
+
+        const userSnap = await getDoc(doc(db, "users", userId));
+        if (userSnap.exists()) {
+          userData = userSnap.data();
+        } else {
+          userData = { 
+            uid: userId, 
+            name: userName, 
+            balance: 50, 
+            referralCode: Math.random().toString(36).substring(2, 8).toUpperCase()
+          };
+          await setDoc(doc(db, "users", userId), userData);
+        }
+
+        document.getElementById('user-name').innerText = userData.name;
+        document.getElementById('user-id').innerText = "ID: " + userId;
+        document.getElementById('coin-balance').innerText = userData.balance;
+        document.getElementById('referral-link').value = `https://t.me/BkashEarningProBot?start=${userData.referralCode}`;
+        
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('app-container').classList.add('active');
+      } else {
+        alert("Please open this app from Telegram!");
+      }
+    };
+
+    window.navigateTo = (id) => {
+      document.querySelectorAll(".sub-page").forEach(p => p.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    };
+
+    window.visitWebsite = async (url, sec) => {
+      window.open(url, '_blank');
+      tg.MainButton.setText(`Wait ${sec}s to get 50 Coins`);
+      tg.MainButton.show();
+      let t = sec;
+      const inter = setInterval(async () => {
+        t--;
+        tg.MainButton.setText(`Please Wait... ${t}s`);
+        if (t <= 0) {
+          clearInterval(inter);
+          tg.MainButton.hide();
+          const newBal = (userData.balance || 0) + 50;
+          await updateDoc(doc(db, "users", userData.uid), { balance: newBal });
+          userData.balance = newBal;
+          document.getElementById('coin-balance').innerText = newBal;
+          tg.showAlert("Success! 50 coins added.");
+        }
+      }, 1000);
+    };
+
+    window.copyLink = () => {
+      navigator.clipboard.writeText(document.getElementById('referral-link').value);
+      tg.showAlert("Link Copied!");
+    };
+
+    window.shareTG = () => {
+      const link = document.getElementById('referral-link').value;
+      const text = encodeURIComponent("Join Bkash Earning Pro and earn daily!");
+      window.open(`https://t.me/share/url?url=${link}&text=${text}`);
+    };
+
+    document.querySelectorAll('.nav-link').forEach(l => {
+      l.onclick = () => {
+        document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+        l.classList.add('active');
+        navigateTo(l.dataset.page);
+      }
+    });
+  </script>
+</body>
+</html>
